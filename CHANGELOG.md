@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.23] - 2026-12-14
+
+### Changed
+- Bump protobuf from 7.36.2 to 7.37.0
+- Bump runpod from 2.4.1 to 2.5.0
+- Keep onnxruntime at 1.26.0, torch/torchvision at 2.6.0/0.21.0, and the CUDA 12.4.1 base image since newer releases require CUDA 13
+
 ## [7.0.22] - 2026-12-07
 
 ### Changed
