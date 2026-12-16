@@ -221,7 +221,7 @@ def _balance_embedding(src_emb, tgt_emb, weight, l2_norm_target=True):
     """FaceFusion: interpolate source/target identities.
 
     For hififace, hyperswap, inswapper, simswap: target is L2-normalized.
-    For ghost: target is NOT L2-normalized (raw embedding used as-is).
+    For alphaface, ghost: target is NOT L2-normalized (raw embedding used as-is).
     """
     w = np.interp(weight, [0, 1], [0.35, -0.35]).astype(np.float32)
     tgt = tgt_emb.reshape((1, -1))
@@ -283,8 +283,8 @@ def swap_face_enhanced(
     aimg_resized = cv2.resize(aimg, native_size)
     target_blob = _prepare_crop_frame(aimg_resized, mean, std)
 
-    # Ghost models use raw (unnormalized) target embedding for balancing
-    l2_norm = not model_name.startswith("ghost_")
+    # Alphaface and ghost models use raw (unnormalized) target embedding for balancing
+    l2_norm = not model_name.startswith(("alphaface_", "ghost_"))
 
     # --- Source: depends on model family ---
     if source_type == "embedding_projected":

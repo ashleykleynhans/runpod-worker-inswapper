@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.24] - 2026-12-16
+
+### Fixed
+- Match FaceFusion 3.10.0 alphaface_256 weight blending by using the raw target embedding
+
 ## [7.0.23] - 2026-12-14
 
 ### Changed

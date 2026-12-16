@@ -415,3 +415,34 @@ def test_hyperswap_swapped_inputs():
         fd = call[1]['fd'] if 'fd' in call[1] else call[0][1]
         assert fd["source"] is not None and fd["target"] is not None
         assert r is not None
+
+
+def test_balance_unnormalized_target():
+    s = np.zeros((1, 512), dtype=np.float32)
+    t = np.ones(512, dtype=np.float32) * 2.0
+    b = _balance_embedding(s, t, 1.0, l2_norm_target=False)
+    np.testing.assert_array_almost_equal(b, np.ones((1, 512), dtype=np.float32) * -0.7)
+
+
+def test_alphaface_uses_unnormalized_target():
+    """FaceFusion 3.10.0: alphaface weight blends with raw target embedding."""
+    sf = Mock(); sf.embedding = np.ones(512, dtype=np.float32)
+    tf = Mock(); tf.kps = np.random.randn(5, 2).astype(np.float32)
+    tf.embedding = np.ones(512, dtype=np.float32)
+    frame = np.ones((512, 512, 3), dtype=np.uint8) * 100
+    mdl = Mock(); mdl.input_swapped = False
+    mdl.input_names = ["t", "s"]; mdl.output_names = ["o"]
+    mdl.session = Mock(); mdl.session.run = Mock(return_value=[np.zeros((1, 3, 256, 256), dtype=np.float32)])
+    with (
+        patch('face_swapper._warp_face_by_landmark_5') as mw,
+        patch('face_swapper._create_box_mask'), patch('face_swapper.cv2.resize'),
+        patch('face_swapper._prepare_crop_frame'),
+        patch('face_swapper._prepare_embedding_direct') as md,
+        patch('face_swapper._balance_embedding') as mb,
+        patch('face_swapper._normalize_crop_frame'), patch('face_swapper._paste_back') as mp,
+    ):
+        mw.return_value = (np.ones((512, 512, 3), dtype=np.uint8), np.eye(2, 3))
+        md.return_value = np.ones((1, 512)); mb.return_value = np.ones((1, 512))
+        mp.return_value = frame.copy()
+        swap_face_enhanced(sf, tf, frame, mdl, 'alphaface_256', (512, 512))
+        assert mb.call_args.kwargs['l2_norm_target'] is False
