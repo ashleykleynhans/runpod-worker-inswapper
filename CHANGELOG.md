@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.25] - 2026-12-17
+
+### Fixed
+- Move the `python3.12 --version` check into the update-alternatives layer so the Runpod Hub build scanner no longer stops the build
+
 ## [7.0.24] - 2026-12-16
 
 ### Fixed

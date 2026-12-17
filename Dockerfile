@@ -44,14 +44,17 @@ RUN apt-get update -o Acquire::Retries=10 && \
       echo "apt-get install failed (attempt ${attempt}), retrying in 15s..." >&2; \
       sleep 15; \
     done && \
-    python3.12 --version && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* && \
     apt-get clean -y
 
-# Make Python 3.12 the default python3 and bootstrap pip for it
+# Make Python 3.12 the default python3 and bootstrap pip for it.
+# The version check runs in its own layer: the Runpod Hub build scanner
+# rejects executing a binary in the same layer that extracted the .deb
+# archives which installed it.
 RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 100 && \
     update-alternatives --set python3 /usr/bin/python3.12 && \
+    python3.12 --version && \
     rm -f /usr/lib/python3.12/EXTERNALLY-MANAGED && \
     curl -sS https://bootstrap.pypa.io/get-pip.py | python3 -
 
