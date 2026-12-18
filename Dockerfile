@@ -69,10 +69,13 @@ RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1
 # Set working directory
 WORKDIR /workspace
 
-# Install Torch
-ARG INDEX_URL="https://download.pytorch.org/whl/cu124"
+# Install Torch.
+# Use uv's --torch-backend instead of --default-index: the PyTorch index
+# does not expose upload dates, so uv cannot apply UV_EXCLUDE_NEWER to its
+# packages when it is the only index.
+ARG TORCH_BACKEND="cu124"
 ARG TORCH_VERSION="2.6.0+cu124"
-RUN uv pip install torch==${TORCH_VERSION} torchvision torchaudio --default-index ${INDEX_URL}
+RUN uv pip install torch==${TORCH_VERSION} torchvision torchaudio --torch-backend ${TORCH_BACKEND}
 
 # Download models first (stable 5.4 GB layer, cached across code changes)
 COPY scripts/download_models.py /tmp/download_models.py

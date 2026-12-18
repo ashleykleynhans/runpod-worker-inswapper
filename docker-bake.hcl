@@ -40,7 +40,7 @@ target "default" {
         RELEASE = "${RELEASE}"
         CUDA_VERSION = "${CUDA_VERSION}"
         UV_VERSION = "${UV_VERSION}"
-        INDEX_URL = "https://download.pytorch.org/whl/cu${CU_VERSION}"
+        TORCH_BACKEND = "cu${CU_VERSION}"
         TORCH_VERSION = "${TORCH_VERSION}+cu${CU_VERSION}"
     }
 }
