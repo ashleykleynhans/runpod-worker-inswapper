@@ -11,7 +11,11 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "7.0.25"
+    default = "7.0.26"
+}
+
+variable "UV_VERSION" {
+    default = "0.13.15"
 }
 
 variable "CU_VERSION" {
@@ -35,6 +39,7 @@ target "default" {
     args = {
         RELEASE = "${RELEASE}"
         CUDA_VERSION = "${CUDA_VERSION}"
+        UV_VERSION = "${UV_VERSION}"
         INDEX_URL = "https://download.pytorch.org/whl/cu${CU_VERSION}"
         TORCH_VERSION = "${TORCH_VERSION}+cu${CU_VERSION}"
     }

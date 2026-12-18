@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.26] - 2026-12-18
+
+### Changed
+- Switch dependency installation from pip to uv in the Dockerfile, CI, and testing docs
+- Enforce a 3-day minimum package age with uv `exclude-newer` (Dockerfile and `uv.toml`)
+- Pin uv to 0.13.15 in the Docker image and CI (0.14.0 is newer than the 3-day cutoff)
+
 ## [7.0.25] - 2026-12-17
 
 ### Fixed

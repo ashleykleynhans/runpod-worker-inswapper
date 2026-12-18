@@ -1,14 +1,24 @@
 ARG CUDA_VERSION="12.4.1"
+ARG UV_VERSION="0.13.15"
+FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 FROM nvidia/cuda:${CUDA_VERSION}-cudnn-devel-ubuntu22.04
 
 LABEL org.opencontainers.image.description="Runpod Serverless worker for face swapping using FaceFusion swapper models and insightface detection"
 
+# UV_EXCLUDE_NEWER enforces a 3-day minimum package age to reduce supply
+# chain risk; keep in sync with uv.toml.
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=on \
+    UV_NO_CACHE=1 \
+    UV_SYSTEM_PYTHON=1 \
+    UV_BREAK_SYSTEM_PACKAGES=1 \
+    UV_EXCLUDE_NEWER="3 days" \
     SHELL=/bin/bash
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Install uv from the pinned official image
+COPY --from=uv /uv /uvx /bin/
 
 # Upgrade apt packages, add the deadsnakes PPA, and install required dependencies.
 # The Launchpad PPA intermittently returns 503s, so retry downloads aggressively
@@ -48,15 +58,13 @@ RUN apt-get update -o Acquire::Retries=10 && \
     rm -rf /var/lib/apt/lists/* && \
     apt-get clean -y
 
-# Make Python 3.12 the default python3 and bootstrap pip for it.
+# Make Python 3.12 the default python3.
 # The version check runs in its own layer: the Runpod Hub build scanner
 # rejects executing a binary in the same layer that extracted the .deb
 # archives which installed it.
 RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 100 && \
     update-alternatives --set python3 /usr/bin/python3.12 && \
-    python3.12 --version && \
-    rm -f /usr/lib/python3.12/EXTERNALLY-MANAGED && \
-    curl -sS https://bootstrap.pypa.io/get-pip.py | python3 -
+    python3.12 --version
 
 # Set working directory
 WORKDIR /workspace
@@ -64,20 +72,20 @@ WORKDIR /workspace
 # Install Torch
 ARG INDEX_URL="https://download.pytorch.org/whl/cu124"
 ARG TORCH_VERSION="2.6.0+cu124"
-RUN pip3 install --no-cache-dir torch==${TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
+RUN uv pip install torch==${TORCH_VERSION} torchvision torchaudio --default-index ${INDEX_URL}
 
 # Download models first (stable 5.4 GB layer, cached across code changes)
 COPY scripts/download_models.py /tmp/download_models.py
-RUN pip3 install --no-cache-dir tqdm requests && \
+RUN uv pip install tqdm requests && \
     python3 /tmp/download_models.py /workspace/models_cache && \
     rm /tmp/download_models.py
 
 # Clone repo and install Python dependencies
 RUN git clone https://github.com/ashleykleynhans/runpod-worker-inswapper.git && \
     cd /workspace/runpod-worker-inswapper && \
-    pip3 install -r requirements.txt && \
-    pip3 uninstall -y onnxruntime && \
-    pip3 install onnxruntime-gpu==1.26.0 && \
+    uv pip install -r requirements.txt && \
+    uv pip uninstall onnxruntime && \
+    uv pip install onnxruntime-gpu==1.26.0 && \
     mv /workspace/models_cache/checkpoints /workspace/runpod-worker-inswapper/checkpoints
 
 # Install CodeFormer

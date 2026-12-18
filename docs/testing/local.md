@@ -7,7 +7,7 @@ git clone https://github.com/ashleykleynhans/runpod-worker-inswapper.git
 cd runpod-worker-inswapper
 python3 -m venv venv
 source venv/bin/activate
-pip3 install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 ## Install the Models
