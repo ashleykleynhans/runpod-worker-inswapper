@@ -1,11 +1,11 @@
 [project]
 name = "runpod-worker-inswapper"
-version = "7.1.0"
+version = "7.1.1"
 description = "Runpod Serverless worker for face swapping using FaceFusion swapper models and insightface detection"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "Pillow==13.0.0",
-    "PyYAML==6.0.4",
+    "PyYAML==6.0.5",
     "addict==2.4.0",
     "future==1.0.0",
     "insightface>=2.1",
@@ -22,7 +22,7 @@ dependencies = [
     "torch==2.6.0",
     "torchaudio==2.6.0",
     "torchvision==0.21.0",
-    "tqdm==4.70.1",
+    "tqdm==4.70.2",
     "yapf==0.43.0",
 ]
 

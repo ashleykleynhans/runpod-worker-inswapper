@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.1.1] - 2026-12-21
+
+### Changed
+- Bump PyYAML from 6.0.4 to 6.0.5
+- Bump tqdm from 4.70.1 to 4.70.2
+- Keep onnxruntime at 1.26.0, torch/torchvision at 2.6.0/0.21.0, and the CUDA 12.4.1 base image since newer releases require CUDA 13
+
 ## [7.1.0] - 2026-12-21
 
 ### Changed
