@@ -22,7 +22,7 @@ dependencies = [
     "torch==2.6.0",
     "torchaudio==2.6.0",
     "torchvision==0.21.0",
-    "tqdm==4.70.1",
+    "tqdm==4.70.2",
     "yapf==0.43.0",
 ]
 
