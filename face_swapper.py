@@ -22,6 +22,14 @@ logger = RunPodLogger()
 FACE_SWAPPER_MODELS: Dict[str, object] = {}
 EMBEDDING_CONVERTERS: Dict[str, object] = {}
 
+
+def _get_onnx_providers() -> list[str]:
+    """Return ONNX Runtime providers, preferring CUDA with CPU fallback."""
+    available = onnxruntime.get_available_providers()
+    if 'CUDAExecutionProvider' in available:
+        return ['CUDAExecutionProvider', 'CPUExecutionProvider']
+    return ['CPUExecutionProvider']
+
 WARP_TEMPLATES = {
     "arcface_112_v1": np.array([
         [0.35473214, 0.45658929], [0.64526786, 0.45658929],
@@ -52,7 +60,9 @@ class _SwapperModel:
     def __init__(self, model_path: str):
         if not os.path.exists(model_path):
             raise FileNotFoundError(f"Model file not found: {model_path}")
-        self.session = onnxruntime.InferenceSession(model_path, None)
+        self.session = onnxruntime.InferenceSession(
+            model_path, providers=_get_onnx_providers()
+        )
         inputs = self.session.get_inputs()
         outputs = self.session.get_outputs()
         if len(inputs) < 2:
@@ -95,7 +105,9 @@ def _load_embedding_converter(name: str) -> onnxruntime.InferenceSession:
         path = f"checkpoints/face_swapper/{name}"
         if not os.path.exists(path):
             raise FileNotFoundError(f"Converter not found: {path}")
-        EMBEDDING_CONVERTERS[name] = onnxruntime.InferenceSession(path, None)
+        EMBEDDING_CONVERTERS[name] = onnxruntime.InferenceSession(
+            path, providers=_get_onnx_providers()
+        )
     return EMBEDDING_CONVERTERS[name]
 
 

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.1.0] - 2026-12-21
+
+### Changed
+- Migrate the project fully to uv with `pyproject.toml`, `uv.lock`, and `uv sync` in the Dockerfile, CI, and docs
+- Replace `requirements.txt` and `uv.toml` with uv project configuration in `pyproject.toml`
+- Select `onnxruntime` (cpu extra) or `onnxruntime-gpu` (gpu extra) explicitly and pin PyTorch to the cu124 index on Linux
+- Pass explicit `CUDAExecutionProvider` with `CPUExecutionProvider` fallback to ONNX swapper and embedding converter sessions
+- Point Dependabot at the uv ecosystem and start the container with the project virtualenv Python
+
 ## [7.0.26] - 2026-12-18
 
 ### Changed

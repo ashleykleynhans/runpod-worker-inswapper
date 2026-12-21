@@ -127,7 +127,7 @@ Extend existing handler architecture minimally while adding new capabilities.
 - `schemas/input.py` - Add new optional parameters
 - `Dockerfile` - Download and bundle all 13 models
 - `README.md` - Document new features
-- `requirements.txt` - Add any new dependencies
+- `pyproject.toml` - Add any new dependencies
 
 **Unchanged files:**
 - `restoration.py` - Face restoration logic unchanged

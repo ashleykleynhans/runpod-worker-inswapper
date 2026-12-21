@@ -11,23 +11,15 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "7.0.26"
+    default = "7.1.0"
 }
 
 variable "UV_VERSION" {
     default = "0.13.15"
 }
 
-variable "CU_VERSION" {
-    default = "124"
-}
-
 variable "CUDA_VERSION" {
     default = "12.4.1"
-}
-
-variable "TORCH_VERSION" {
-    default = "2.6.0"
 }
 
 target "default" {
@@ -40,7 +32,5 @@ target "default" {
         RELEASE = "${RELEASE}"
         CUDA_VERSION = "${CUDA_VERSION}"
         UV_VERSION = "${UV_VERSION}"
-        TORCH_BACKEND = "cu${CU_VERSION}"
-        TORCH_VERSION = "${TORCH_VERSION}+cu${CU_VERSION}"
     }
 }

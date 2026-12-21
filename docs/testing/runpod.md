@@ -1,16 +1,10 @@
 # Runpod Testing
 
-## Create and activate Python venv
+## Install dependencies
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-## Install Requirements
-
-```bash
-uv pip install -r requirements.txt
+uv sync --frozen --extra cpu
+source .venv/bin/activate
 ```
 
 ## Add Runpod credentials to .env

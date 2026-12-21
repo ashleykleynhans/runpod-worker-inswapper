@@ -1,13 +1,12 @@
 # Local Testing (not required if you don't want to test locally)
 
-## Clone the repo, create a venv and install the requirements
+## Clone the repo and install the dependencies
 
 ```bash
 git clone https://github.com/ashleykleynhans/runpod-worker-inswapper.git
 cd runpod-worker-inswapper
-python3 -m venv venv
-source venv/bin/activate
-uv pip install -r requirements.txt
+uv sync --frozen --extra cpu
+source .venv/bin/activate
 ```
 
 ## Install the Models

@@ -1,0 +1,61 @@
+[project]
+name = "runpod-worker-inswapper"
+version = "7.1.0"
+description = "Runpod Serverless worker for face swapping using FaceFusion swapper models and insightface detection"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "Pillow==13.0.0",
+    "PyYAML==6.0.4",
+    "addict==2.4.0",
+    "future==1.0.0",
+    "insightface>=2.1",
+    "lmdb==3.0.0",
+    "lpips==0.1.4",
+    "numpy==2.5.5",
+    "onnx==1.23.2",
+    "opencv-python==5.1.0.95",
+    "protobuf==7.37.0",
+    "python-dotenv==1.2.4",
+    "runpod==2.5.0",
+    "scikit-image==0.26.0",
+    "scipy==1.18.1",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "torchvision==0.21.0",
+    "tqdm==4.70.1",
+    "yapf==0.43.0",
+]
+
+[project.optional-dependencies]
+cpu = ["onnxruntime==1.26.0"]
+gpu = ["onnxruntime-gpu==1.26.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+]
+
+[tool.uv]
+package = false
+# Refuse packages published in the last 3 days to reduce supply chain risk.
+# Keep in sync with UV_EXCLUDE_NEWER in the Dockerfile.
+exclude-newer = "3 days"
+conflicts = [
+    [{ extra = "cpu" }, { extra = "gpu" }],
+]
+# insightface declares onnxruntime unconditionally; we select cpu/gpu explicitly
+exclude-dependencies = [
+    { package = { name = "insightface" }, dependencies = ["onnxruntime"] },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchaudio = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchvision = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }

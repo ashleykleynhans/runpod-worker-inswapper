@@ -21,7 +21,7 @@
 - `handler.py` - Integrate model selection, validation, and routing logic
 - `Dockerfile` - Download all 13 face swap models
 - `README.md` - Document new features
-- `requirements.txt` - Verify dependencies (likely no changes needed)
+- `pyproject.toml` - Verify dependencies (likely no changes needed)
 
 **New test files:**
 - `tests/test_face_swapper_models.py` - Unit tests for validation and model loading

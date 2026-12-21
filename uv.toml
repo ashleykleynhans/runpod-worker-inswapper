@@ -1,3 +1,0 @@
-# Refuse packages published in the last 3 days to reduce supply chain risk.
-# Keep in sync with UV_EXCLUDE_NEWER in the Dockerfile.
-exclude-newer = "3 days"

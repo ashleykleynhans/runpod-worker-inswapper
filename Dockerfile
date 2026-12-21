@@ -6,12 +6,10 @@ FROM nvidia/cuda:${CUDA_VERSION}-cudnn-devel-ubuntu22.04
 LABEL org.opencontainers.image.description="Runpod Serverless worker for face swapping using FaceFusion swapper models and insightface detection"
 
 # UV_EXCLUDE_NEWER enforces a 3-day minimum package age to reduce supply
-# chain risk; keep in sync with uv.toml.
+# chain risk; keep in sync with [tool.uv] exclude-newer in pyproject.toml.
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     UV_NO_CACHE=1 \
-    UV_SYSTEM_PYTHON=1 \
-    UV_BREAK_SYSTEM_PACKAGES=1 \
     UV_EXCLUDE_NEWER="3 days" \
     SHELL=/bin/bash
 
@@ -69,27 +67,20 @@ RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1
 # Set working directory
 WORKDIR /workspace
 
-# Install Torch.
-# Use uv's --torch-backend instead of --default-index: the PyTorch index
-# does not expose upload dates, so uv cannot apply UV_EXCLUDE_NEWER to its
-# packages when it is the only index.
-ARG TORCH_BACKEND="cu124"
-ARG TORCH_VERSION="2.6.0+cu124"
-RUN uv pip install torch==${TORCH_VERSION} torchvision torchaudio --torch-backend ${TORCH_BACKEND}
-
 # Download models first (stable 5.4 GB layer, cached across code changes)
 COPY scripts/download_models.py /tmp/download_models.py
-RUN uv pip install tqdm requests && \
+RUN uv run --no-project --with tqdm --with requests \
     python3 /tmp/download_models.py /workspace/models_cache && \
     rm /tmp/download_models.py
 
-# Clone repo and install Python dependencies
+# Clone repo
 RUN git clone https://github.com/ashleykleynhans/runpod-worker-inswapper.git && \
-    cd /workspace/runpod-worker-inswapper && \
-    uv pip install -r requirements.txt && \
-    uv pip uninstall onnxruntime && \
-    uv pip install onnxruntime-gpu==1.26.0 && \
     mv /workspace/models_cache/checkpoints /workspace/runpod-worker-inswapper/checkpoints
+
+# Install Python dependencies using the current project metadata and lockfile
+COPY pyproject.toml uv.lock /workspace/runpod-worker-inswapper/
+RUN cd /workspace/runpod-worker-inswapper && \
+    uv sync --frozen --no-dev --extra gpu
 
 # Install CodeFormer
 RUN cd /workspace/runpod-worker-inswapper && \

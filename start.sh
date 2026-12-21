@@ -27,4 +27,4 @@ fi
 echo "Starting RunPod Handler"
 export PYTHONUNBUFFERED=1
 cd /workspace/runpod-worker-inswapper
-python3 -u handler.py
+exec .venv/bin/python -u handler.py

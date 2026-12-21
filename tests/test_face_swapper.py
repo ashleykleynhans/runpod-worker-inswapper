@@ -11,6 +11,7 @@ from face_swapper import (
     _prepare_embedding_norm, _prepare_source_face, _balance_embedding,
     _load_embedding_converter, _paste_back, _create_box_mask,
     _calculate_paste_area, _transform_points, _warp_face_by_landmark_5,
+    _get_onnx_providers,
 )
 
 
@@ -36,6 +37,41 @@ def _mock_session(inputs=None, outputs=None):
 
 
 # --- Model loading ---
+
+
+def test_onnx_providers_prefer_cuda(monkeypatch):
+    monkeypatch.setattr(
+        'face_swapper.onnxruntime.get_available_providers',
+        lambda: ['CUDAExecutionProvider', 'CPUExecutionProvider'],
+    )
+    assert _get_onnx_providers() == [
+        'CUDAExecutionProvider', 'CPUExecutionProvider',
+    ]
+
+
+def test_onnx_providers_fallback_cpu(monkeypatch):
+    monkeypatch.setattr(
+        'face_swapper.onnxruntime.get_available_providers',
+        lambda: ['CPUExecutionProvider'],
+    )
+    assert _get_onnx_providers() == ['CPUExecutionProvider']
+
+
+def test_swapper_session_receives_providers():
+    with (
+        patch('os.path.exists', return_value=True),
+        patch('face_swapper.onnx.load', return_value=_make_onnx()),
+        patch(
+            'face_swapper.onnxruntime.get_available_providers',
+            return_value=['CUDAExecutionProvider', 'CPUExecutionProvider'],
+        ),
+        patch('face_swapper.onnxruntime.InferenceSession') as m,
+    ):
+        m.return_value = _mock_session()
+        _SwapperModel('/f.onnx')
+        assert m.call_args.kwargs['providers'] == [
+            'CUDAExecutionProvider', 'CPUExecutionProvider',
+        ]
 
 
 def test_get_face_swapper_model_loads():

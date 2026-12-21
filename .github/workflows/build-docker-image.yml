@@ -7,7 +7,8 @@ on:
       - facefusion
     paths:
       - '**.py'
-      - 'requirements.txt'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - 'Dockerfile'
       - 'docker-bake.hcl'
       - 'start.sh'
@@ -33,11 +34,11 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv pip install --system -r requirements.txt
+        run: uv sync --frozen --extra cpu
 
       - name: Run tests
         run: |
-          python -m pytest tests/ -v --cov=. --cov-report=term-missing
+          uv run --frozen --extra cpu python -m pytest tests/ -v --cov=. --cov-report=term-missing
 
   detect-changes:
     runs-on: ubuntu-latest
