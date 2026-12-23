@@ -14,7 +14,7 @@ dependencies = [
     "numpy==2.5.5",
     "onnx==1.23.2",
     "opencv-python==5.1.0.95",
-    "protobuf==7.37.0",
+    "protobuf==7.37.1",
     "python-dotenv==1.2.4",
     "runpod==2.5.0",
     "scikit-image==0.26.0",
