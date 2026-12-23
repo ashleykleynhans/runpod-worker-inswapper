@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.1] - 2026-12-23
+
+### Changed
+- Bump onnx from 1.23.2 to 1.24.0
+- Bump protobuf from 7.37.0 to 7.37.1
+- Raise insightface minimum from 2.1 to 2.2
+- Refresh uv.lock transitive dependencies (boto3, botocore, filelock, python-multipart, starlette, typer)
+- Bump uv from 0.13.15 to 0.14.0 in the Docker image, docker-bake, and CI
+- Keep PyTorch 2.14.1 and torchvision 0.29.1 as the latest cu130 releases
+
 ## [7.2.0] - 2026-12-23
 
 ### Security
