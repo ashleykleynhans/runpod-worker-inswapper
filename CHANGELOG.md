@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.2] - 2026-12-23
+
+### Security
+- Add GitHub Actions workflow dependency lockfile at `.github/workflows/actions.lock`
+- Pin workflow actions to their latest releases (checkout 7.0.1, setup-python 7.1.0, setup-uv 10.4.2, setup-buildx-action 4.4.1, login-action 4.8.0, upload-artifact 7.0.2)
+
 ## [7.2.1] - 2026-12-23
 
 ### Changed
