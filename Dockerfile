@@ -1,4 +1,4 @@
-ARG CUDA_VERSION="12.4.1"
+ARG CUDA_VERSION="13.0.3"
 ARG UV_VERSION="0.13.15"
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 FROM nvidia/cuda:${CUDA_VERSION}-cudnn-devel-ubuntu22.04

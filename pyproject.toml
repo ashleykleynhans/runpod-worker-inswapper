@@ -1,6 +1,6 @@
 [project]
 name = "runpod-worker-inswapper"
-version = "7.1.1"
+version = "7.2.0"
 description = "Runpod Serverless worker for face swapping using FaceFusion swapper models and insightface detection"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -19,16 +19,15 @@ dependencies = [
     "runpod==2.5.0",
     "scikit-image==0.26.0",
     "scipy==1.18.1",
-    "torch==2.6.0",
-    "torchaudio==2.6.0",
-    "torchvision==0.21.0",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
     "tqdm==4.70.2",
     "yapf==0.43.0",
 ]
 
 [project.optional-dependencies]
-cpu = ["onnxruntime==1.26.0"]
-gpu = ["onnxruntime-gpu==1.26.0"]
+cpu = ["onnxruntime==1.32.0"]
+gpu = ["onnxruntime-gpu==1.32.0"]
 
 [dependency-groups]
 dev = [
@@ -51,11 +50,10 @@ exclude-dependencies = [
 ]
 
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu124"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
-torchaudio = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
-torchvision = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torch = { index = "pytorch-cu130", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchvision = { index = "pytorch-cu130", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }

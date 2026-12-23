@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.0] - 2026-12-23
+
+### Security
+- Upgrade PyTorch from 2.6.0 to 2.14.1 and torchvision from 0.21.0 to 0.29.1 to address PyTorch Dependabot advisories including CVE-2026-24747
+- Upgrade onnxruntime and onnxruntime-gpu from 1.26.0 to 1.32.0 and remove the Dependabot ignore for 1.27+
+- Keep Pillow at 13.0.0 because CVE-2026-137940 has no patched release yet
+
+### Changed
+- Move the worker to a CUDA 13.0.3 base image with PyTorch cu130 wheels and restrict Runpod allowedCudaVersions to 13.0-13.4
+- Remove the unused torchaudio dependency
+
 ## [7.1.1] - 2026-12-21
 
 ### Changed

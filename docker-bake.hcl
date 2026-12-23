@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "7.1.1"
+    default = "7.2.0"
 }
 
 variable "UV_VERSION" {
@@ -19,7 +19,7 @@ variable "UV_VERSION" {
 }
 
 variable "CUDA_VERSION" {
-    default = "12.4.1"
+    default = "13.0.3"
 }
 
 target "default" {
