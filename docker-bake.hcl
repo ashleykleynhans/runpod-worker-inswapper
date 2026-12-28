@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "7.2.2"
+    default = "7.2.3"
 }
 
 variable "UV_VERSION" {

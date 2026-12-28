@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.3] - 2026-12-28
+
+### Security
+- Run workflow lockfile verification before all other CI jobs and lock the verify action
+- Trigger CI when workflow files change
+
+### Changed
+- Refresh uv.lock transitive dependencies (boto3, botocore, cuda-pathfinder, fastapi, fastapi-cli, httpcore2, httpx2, imageio, pygments, s3transfer)
+- Keep PyTorch 2.14.1 and torchvision 0.29.1 as the latest cu130 releases
+- Keep python-dotenv 1.2.4 because 1.2.5 was published within the 3-day cooldown
+
 ## [7.2.2] - 2026-12-23
 
 ### Security
